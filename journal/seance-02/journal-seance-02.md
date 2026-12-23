@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002556 |
 | **Nom et prénom** | RANAIVOSON Ny Hoavisoa Misandratra |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | ~3h |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
