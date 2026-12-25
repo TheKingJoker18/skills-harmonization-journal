@@ -8,7 +8,7 @@
 | **Durée réelle** | ~3h |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 23/12/2026 |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
