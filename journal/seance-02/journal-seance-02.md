@@ -8,7 +8,7 @@
 | **Durée réelle** | ~3h |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 23/12/2026 |
+| **Dernier commit** | Séance 2 : ajout du dernier commit |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -185,7 +185,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
   1. Le thème n'est toujours pas gardé quand je change de page
   2. Le backend et le frontend n'est pas séparé
-  3. Le footer peut parfois cacher un partie du contenu
+  3. Le footer peut parfois cacher une partie du contenu
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance

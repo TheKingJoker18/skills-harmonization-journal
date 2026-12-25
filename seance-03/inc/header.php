@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><?= isset($page_title) ? $page_title . ' | Prêt de matériel'  : 'Prêt de matériel' ?></title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+  <div class="sticky-top">
+    <nav class="navbar navbar-expand-sm bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.php">Prêt de matériel</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <div class="navbar-nav">
+            <a class="nav-link <?= isset($active_liste) ? 'active' : '' ?>" href="liste.php">Équipements</a>
+            <a class="nav-link <?= isset($active_formulaire) ? 'active' : '' ?>" href="formulaire.php">Nouveau prêt</a>
+          </div>
+        </div>
+
+        <div class="form-check form-switch float-end">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            value="0"
+            id="themeSwitch"
+            switch />
+          <label class="form-check-label" for="themeSwitch">
+            Thème <span id="themeText">Clair</span>
+          </label>
+        </div>
+      </div>
+    </nav>
+  </div>

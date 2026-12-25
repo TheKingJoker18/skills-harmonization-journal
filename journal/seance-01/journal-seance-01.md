@@ -8,7 +8,7 @@
 | **Durée réelle** | ~4h (parce que je n'ai pas pu le faire en des minutes continues) |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | 23/12/2026 |
+| **Dernier commit** | Séance 1 : ajustement dans le journal journal-seance-01.md et ajout de preparation-php.md |
 
 ---
 
