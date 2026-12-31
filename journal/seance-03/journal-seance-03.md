@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Séance 3 : partie 1 + indiquation des derniers commits dans les journaux |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -40,19 +40,19 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 14:27 | 1.1. | Observation de la requête | | |
 | 14:34 | 1.2 | Isolation du chemain demandé | | |
 | 14:36 | 1.3 | Configuration et connexion | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| (27/12/2026) 22:33 | 2.1. | Complétion des trous | | |
+| (31/12/2026) 22:00 | 2.2. | Création des actions provisoires dans `src/actions.php` | | |
+| 22:36 | 2.3. | Test des routes données | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse : Avant et après `rtrim`, la différence de comportement entre `/equipements` et `/equipements/` est qu'avec `rtrim` ils mènent à une même route, alors qu'avant ils avaient deux routes différentes. Parce que durant l'initialisation du serveur php, on l'a indiqué via `-t public`
+> Réponse : Avant et après `rtrim`, la différence de comportement entre `/equipements` et `/equipements/` est qu'avec `rtrim` ils mènent à une même route, alors qu'avant ils avaient deux routes différentes. `public/` est passé en racine du serveur plutôt que `seance-03/` parce que durant l'initialisation du serveur php, on l'a indiqué via `-t public`
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur `...` dans `$action(...)` indique que chaque élément du tableau va être utilisé comme arguments de la fonction dont le nom est indiqué par `$action`. On distingue 404 et 405 car 404 indique une page qui n'existe pas alors que 405 indique que le chemin n'accepte pas la méthode utilisée par l'utilisateur. L'intérêt de convertir les paramètres en entiers à cet endroit est pour suivre le regex donné qui indique bien des entiers.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -91,29 +91,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 5. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 2, 2.1.
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, je savais qu'il fallait ajouter un genre de `regex` pour que le `motif` reçoit exclusivement des nombres sur les trous, donc j'ai pensé à `"(n)"`
+- **Prompt envoyé** : What is the operator for a number on a regex?
+- **Réponse retenue (résumé)** : L'opérateur pour les chiffres c'est `\d` ou `[0-9]`, pour plusieurs chiffres successifs pour former un nombre entier c'est `\d+` ou `[0-9]+`, et `\d{n}` représente un nombre avec *n chiffres à la suite*
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Apprentissage (une phrase, avec vos mots)** : L'opérateur pour les chiffres dans un `regex` c'est `\d` ou `[0-9]`, on y ajoute `+` pour montrer que c'est nombre entier et `{n}` pour indiquer un nombre avec *n chiffres à la sutie*
 
 ---
 
