@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | Séance 3 : partie 1 + indiquation des derniers commits dans les journaux |
+| **Dernier commit** | Séance 3 : partie 2 |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
