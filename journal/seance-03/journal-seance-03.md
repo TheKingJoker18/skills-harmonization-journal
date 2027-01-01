@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | Séance 3 : partie 5 + Déplacement de `/css` dans `/public` |
+| **Dernier commit** | Séance 3 : partie 6 |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -46,6 +46,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 23:06 | 3 | Migration de l'application | | |
 | (01/01/2027) 17:35 | 4 | Teste du routeur | | |
 | 18:29 | 5 | Expérience : Exposition de la base | | |
+| 19:09 | 6 | C. Journal d'accès | | |
 
 ### Questions posées par le TP
 
@@ -118,10 +119,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : Modifier `.gitignore` pour ne pas envoyer les log vers le `repo`, dans `/public/index.php` en bas de la fonction `repartir` indiquer le chemin vers le fichier log à savoir `/data/access.log`, ouvrir le fichier via `fopen` ou le créer grâce à l'attribut `a` de `fopen` si le fichier n'existe pas encore, ajouter une `RuntimeException` si le fichier ne peut pas être ouvert, écrire à l'intérieur la date, la méthode, le chemin et le code de réponse via `fwrite`, et enfin fermer le fichier via `fclose`
+- **Résultat** (captures dans `journal/seance-03/captures/`) : le déplacement de l'utilisateur dans l'application sont écrit dans le journal d'accès sous la forme `[date] methode -- chemin -- code de réponse`
+- **Limites constatées** : Si plusieurs utilisateurs utilisent l'application, le journal d'accès sera beaucoup en désordre
 
 ---
 
@@ -129,60 +130,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
->
+>Le point d'entrée est le chemin où part l'application web. Le problème de la séance 2 qu'il résout est que l'utilisateur ne va plus pouvoir accéder directement les fichiers de l'application.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
->
+>Pour séparer les fichiers sensibles comme les configurations et les bases de données et les fichiers que l'utilisateur peut accéder.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
->
+>`$_SERVER['REQUEST_URI']` contient le chemin où l'utilisateur navigue. On isole le chemin en enlevant l'adresse et le port du serveur, par exemple `http://localhost:8000`
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
->
+>Une erreur 404 indique une page introuvable alors qu'une erreur 405 indique une méthode non autorisé sur un chemin.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
->
+>le rôle de `ob_start()` et `ob_get_clean()` est de prendre le contenu html du fichier `gabarit` inclu.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
->
+>On a toujours besoin d'écrire le script SQL en entier et les actions et les routes sont déclarées séparément
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : L'importance d'un point d'entrée unique
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. Les scripts SQL doivent encore être écrits à la main
+  2. Les routes et les actions sont déclarées séparément
+  3. La base de données n'est pas protégée quand on a l'accès au serveur
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | X |
+| Écrire une expression régulière simple | ☐ | ☐ | ☐ | X |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | X |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | X |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | X |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [X] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [X] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-03/` du dépôt public
+- [X] Captures dans `journal/seance-03/captures/`
+- [X] Sources placées dans `seance-03/`, commits poussés
+- [X] Tag `seance-03` créé et poussé

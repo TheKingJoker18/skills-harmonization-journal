@@ -45,14 +45,14 @@ function action_detail(int $equipement_id)
 
   if ($donnees['equipement'] === false) {
     erreur(404, "Identifiant d'équipement inexistant.");
-    exit;
+  } else {
+
+    $donnees['historique_prets'] = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+    $donnees['historique_prets']->execute([$equipement_id]);
+    $donnees['historique_prets'] = $donnees['historique_prets']->fetchAll();
+
+    vue('detail', $donnees, 'Détails de l\'équipement');
   }
-
-  $donnees['historique_prets'] = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
-  $donnees['historique_prets']->execute([$equipement_id]);
-  $donnees['historique_prets'] = $donnees['historique_prets']->fetchAll();
-
-  vue('detail', $donnees, 'Détails de l\'équipement');
 }
 
 function action_formulaire()
@@ -133,17 +133,15 @@ function action_retour(int $equipement_id)
 
   if ($equipement === false) {
     erreur(404, "Identifiant d'équipement inexistant.");
-    exit;
   } elseif ($equipement['etat'] !== 'Prêté') {
     erreur(400, "L'équipement n'est pas actuellement prêté.");
-    exit;
   } else {
     $stmt = $pdo->prepare("UPDATE prets SET date_retour_effective = date('now') WHERE equipement_id = ? AND date_retour_effective IS NULL");
     $stmt->execute([$equipement_id]);
 
     $stmt = $pdo->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?');
     $stmt->execute([$equipement_id]);
-  }
 
-  rediriger('/equipements/' . $equipement_id);
+    rediriger('/equipements/' . $equipement_id);
+  }
 }

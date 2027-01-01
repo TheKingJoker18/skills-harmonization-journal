@@ -31,11 +31,7 @@ function rediriger(string $url)
 function erreur(int $code, string $message)
 {
   http_response_code($code);
-  $page_title = 'Erreur ' . $code;
-  ob_start();
-  include RACINE . '/templates/erreur.php';
-  $contenu = ob_get_clean();
-  include RACINE . '/templates/layout.php';
+  vue('erreur', ['message' => $message], 'Erreur ' . $code);
 }
 
 function chemin_courant(): string
