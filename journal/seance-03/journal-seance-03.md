@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | Séance 3 : partie 3 + Modification de `/templates/layout.php` au niveau de `<script>` pour garder les thèmes même quand on change de page |
+| **Dernier commit** | Séance 3 : partie 4 + Modification au niveau d'action pour ne pas afficher l'erreur 405 et 404 à la fois quand le chemin n'autorise pas la méthode `POST` |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
