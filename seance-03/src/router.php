@@ -1,5 +1,5 @@
 <?php
-include __DIR__ . '/actions.php';
+include 'helpers.php';
 
 function repartir(string $methode, string $chemin, array $routes): void
 {

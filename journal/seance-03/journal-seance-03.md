@@ -43,6 +43,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | (27/12/2026) 22:33 | 2.1. | Complétion des trous | | |
 | (31/12/2026) 22:00 | 2.2. | Création des actions provisoires dans `src/actions.php` | | |
 | 22:36 | 2.3. | Test des routes données | | |
+| 23:06 | 3 | Migration de l'application | | |
 
 ### Questions posées par le TP
 
@@ -56,7 +57,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Aucun fichier n'est accessible directement depuis le navigateur. Chaque ancienne page contenait la structure HTML commune (`<html>`, `<head>`, `<body>`) avec le titre de la page, la navigation, le pied de page, les liens CSS/JS et le bouton de thème que maintenant j'écris en une seule fois.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 

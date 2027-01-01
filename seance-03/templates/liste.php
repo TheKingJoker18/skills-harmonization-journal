@@ -1,23 +1,3 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$equipements = [];
-
-if (isset($_GET['q']) && !empty(trim($_GET['q']))) {
-  $q = trim($_GET['q']);
-  $equipements = $pdo->prepare('SELECT * FROM equipements WHERE designation = ?');
-  $equipements->execute([$q]);
-  $equipements = $equipements->fetchAll();
-} else {
-  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
-}
-
-$page_title = 'Équipements';
-$active_liste = true;
-include __DIR__ . '/inc/header.php';
-?>
-
 <div class="container text-center d-grid gap-0 row-gap-3">
   <h2>Équipements</h2>
   <form class="d-flex justify-content-center mb-3" method="get" action="#">
@@ -52,12 +32,10 @@ include __DIR__ . '/inc/header.php';
               <td><button class="btn btn-danger" disabled></button></td>
             <?php endif; ?>
 
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="<?= url('/equipements/' . (int) $eq['id']) ?>">Voir</a></td>
           </tr>
         <?php endforeach; ?>
       <?php endif; ?>
     </tbody>
   </table>
 </div>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>

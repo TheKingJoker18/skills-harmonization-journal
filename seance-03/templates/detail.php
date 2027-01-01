@@ -1,36 +1,10 @@
 <?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$equipement_id = isset($_GET['id']) && is_numeric($_GET['id']) ? (int) $_GET['id'] : null;
-
-if ($equipement_id === null) {
-  echo "Identifiant d'équipement invalide.";
-  http_response_code(404);
-  exit;
-}
-
-$equipement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
-$equipement->execute([$equipement_id]);
-$equipement = $equipement->fetch();
-
-if ($equipement === false) {
-  echo "Identifiant d'équipement inexistant.";
-  http_response_code(404);
-  exit;
-}
-
-$historique_prets = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
-$historique_prets->execute([$equipement_id]);
-$historique_prets = $historique_prets->fetchAll();
-
-$page_title = 'Détails de l\'équipement';
-include __DIR__ . '/inc/header.php';
+$equipement ??= [];
 ?>
 
 <div class="container text-center d-grid gap-0 row-gap-3">
   <div class="text-start">
-    <a class="btn btn-link" href="liste.php">
+    <a class="btn btn-link" href="<?= url('/equipements') ?>">
       <h5><-- Retour à la liste</h2>
     </a>
   </div>
@@ -47,7 +21,11 @@ include __DIR__ . '/inc/header.php';
         <?php endif; ?>
       </h5>
       <?php if ($equipement['etat'] === 'Disponible'): ?>
-        <a class="btn btn-primary" href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>">Emprunter</a>
+        <a class="btn btn-primary" href="<?= url('/prets/nouveau?equipement=' . (int) $equipement['id']) ?>">Emprunter</a>
+      <?php elseif ($equipement['etat'] === 'Prêté'): ?>
+        <form method="post" action="<?= url('/prets/' . (int) $equipement['id'] . '/retour') ?>">
+          <button class="btn btn-success" type="submit">Retourner</button>
+        </form>
       <?php endif; ?>
     </div>
   </div>
@@ -82,5 +60,3 @@ include __DIR__ . '/inc/header.php';
     </table>
   </div>
 </div>
-
-<?php include __DIR__ . '/inc/footer.php'; ?>
