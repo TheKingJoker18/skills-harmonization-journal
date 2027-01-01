@@ -125,5 +125,25 @@ function action_enregistrer()
 
 function action_retour(int $equipement_id)
 {
-  echo 'action_retour | equipement_id=' . $equipement_id;
+  $pdo = connecter();
+
+  $equipement = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+  $equipement->execute([$equipement_id]);
+  $equipement = $equipement->fetch();
+
+  if ($equipement === false) {
+    erreur(404, "Identifiant d'équipement inexistant.");
+    exit;
+  } elseif ($equipement['etat'] !== 'Prêté') {
+    erreur(400, "L'équipement n'est pas actuellement prêté.");
+    exit;
+  } else {
+    $stmt = $pdo->prepare("UPDATE prets SET date_retour_effective = date('now') WHERE equipement_id = ? AND date_retour_effective IS NULL");
+    $stmt->execute([$equipement_id]);
+
+    $stmt = $pdo->prepare('UPDATE equipements SET etat = \'Disponible\' WHERE id = ?');
+    $stmt->execute([$equipement_id]);
+  }
+
+  rediriger('/equipements/' . $equipement_id);
 }

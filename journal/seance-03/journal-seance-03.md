@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | Séance 3 : partie 2 |
+| **Dernier commit** | Séance 3 : partie 3 + Modification de `/templates/layout.php` au niveau de `<script>` pour garder les thèmes même quand on change de page |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -38,18 +38,19 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | --- | --- | --- | --- | --- |
 | 14:27 | 1.1. | Observation de la requête | | |
-| 14:34 | 1.2 | Isolation du chemain demandé | | |
+| 14:34 | 1.2 | Isolation du chemin demandé | | |
 | 14:36 | 1.3 | Configuration et connexion | | |
 | (27/12/2026) 22:33 | 2.1. | Complétion des trous | | |
 | (31/12/2026) 22:00 | 2.2. | Création des actions provisoires dans `src/actions.php` | | |
 | 22:36 | 2.3. | Test des routes données | | |
 | 23:06 | 3 | Migration de l'application | | |
+| (01/01/2027) 17:35 | 4 | Teste du routeur | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse : Avant et après `rtrim`, la différence de comportement entre `/equipements` et `/equipements/` est qu'avec `rtrim` ils mènent à une même route, alors qu'avant ils avaient deux routes différentes. `public/` est passé en racine du serveur plutôt que `seance-03/` parce que durant l'initialisation du serveur php, on l'a indiqué via `-t public`
+> Réponse : Avant et après `rtrim`, la différence de comportement entre `/equipements` et `/equipements/` est qu'avec `rtrim` ils mènent à une même route, alors qu'avant ils avaient deux routes différentes. `public/` est passé en racine du serveur plutôt que `seance-03/` parce que durant l'initialisation du serveur PHP, on l'a indiqué via `-t public`
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -69,15 +70,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | --- | --- | --- |
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | Affiche la page d'accueil | oui |
+| `GET /equipements/` | Affiche la page des listes d'équipements | oui |
+| `GET /equipements/3?q=x` | Affiche l'équipement avec l'`id = 3` (RP-003 Raspberry Pi 4) | oui |
+| `GET /equipements/999` | Affiche une erreur 404 car aucun équipement n'a d'`id = 999` | oui |
+| `GET /equipements/abc` | Affiche une erreur 404 (Page Introuvable) car ce chemin n'est pas repertorié dans `/src/routes.php` | oui |
+| `POST /equipements` | Affiche une erreur 405 car l'utilisateur n'est pas censé envoyer une méthode `POST` à ce chemin | oui |
+| `GET /prets/3/retour` | Affiche une erreur 405 car ce chemin est censé accepter que le méthode `POST` | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | Affiche une erreur 400 car l'équipement est `Disponible` et non `Prêté` | oui |
+| `GET /index.php` | Affiche une erreur 404 car aucun fichier n'est accessible directement | oui |
 
 ---
 
@@ -100,7 +101,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 - **Réponse retenue (résumé)** : L'opérateur pour les chiffres c'est `\d` ou `[0-9]`, pour plusieurs chiffres successifs pour former un nombre entier c'est `\d+` ou `[0-9]+`, et `\d{n}` représente un nombre avec *n chiffres à la suite*
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** : L'opérateur pour les chiffres dans un `regex` c'est `\d` ou `[0-9]`, on y ajoute `+` pour montrer que c'est nombre entier et `{n}` pour indiquer un nombre avec *n chiffres à la sutie*
+- **Apprentissage (une phrase, avec vos mots)** : L'opérateur pour les chiffres dans un `regex` c'est `\d` ou `[0-9]`, on y ajoute `+` pour montrer que c'est nombre entier et `{n}` pour indiquer un nombre avec *n chiffres à la suite*
 
 ---
 
