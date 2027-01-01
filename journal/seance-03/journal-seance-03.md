@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | Séance 3 : partie 4 + Modification au niveau d'action pour ne pas afficher l'erreur 405 et 404 à la fois quand le chemin n'autorise pas la méthode `POST` |
+| **Dernier commit** | Séance 3 : partie 5 + Déplacement de `/css` dans `/public` |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -45,6 +45,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 22:36 | 2.3. | Test des routes données | | |
 | 23:06 | 3 | Migration de l'application | | |
 | (01/01/2027) 17:35 | 4 | Teste du routeur | | |
+| 18:29 | 5 | Expérience : Exposition de la base | | |
 
 ### Questions posées par le TP
 
@@ -62,7 +63,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Ne jamais les mettre dans le dossier `public`
 
 ---
 
@@ -84,10 +85,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : Le navigateur veut télécharger `pret.sqlite`
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : On obtient une erreur `404`
+- **Explication du risque** : Si `pret.sqlite` était resté dans `/public`, les utilisateurs pourraient le télécharger facilement via `/pret.sqlite` ou même le modifier à leur guise
+- **Règle d'architecture retenue** : Ne jamais mettre les fichiers sensibles comme les bases de données dans le dossier `public`
 
 ---
 
