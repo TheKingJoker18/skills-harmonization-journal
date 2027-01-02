@@ -1,12 +1,17 @@
 <?php
-include __DIR__ . '/../src/router.php';
-include __DIR__ . '/../src/actions.php';
+require __DIR__ . '/../config/config.php';
 
-$routes = include __DIR__ . '/../src/routes.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
 
-repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
+use App\Core\Request;
+use App\Core\Router;
 
-$logFile = __DIR__ . '/../data/access.log';
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());
+
+// Ecriture dans le fichier de log
+$logFile = RACINE . '/data/access.log';
 $stream = fopen($logFile, 'a');
 
 if ($stream === false) {

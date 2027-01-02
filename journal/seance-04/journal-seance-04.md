@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | <https://github.com/TheKingJoker18/skills-harmonization-journal> |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | Séance 4 : structure initiale + partie 1 |
+| **Dernier commit** | Séance 4 : partie 2 |
 | **Système et version de PHP** | Windows - PHP 8.6.1 |
 
 ---
@@ -20,9 +20,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Compétence | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- |
 | Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | X |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | X |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | X | ☐ | ☐ |
 | Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | X |
-| Écrire un test automatisé simple | ☐ | ☐ | X | ☐ |
+| Écrire un test automatisé simple | ☐ | X | ☐ | ☐ |
 | Expliquer une règle de dépendance entre couches | ☐ | ☐ | X | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | --- | --- | --- | --- | --- |
 | 10:56 | 1 | Les modèles | | |
-| | 2 | | | |
+| 11:21 | 2 | Chargeur automatique et point d'entrée | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : La fonction du chargeur est appelé par PHP quand une classe est utilisé sans avoir été chargée. Si le nom du fichier ne correspond pas au nom de la classe, la classe n'est pas chargée.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
